@@ -4,9 +4,6 @@
 
 #include "Cell.h"
 
-// Couche "composant" : Grid est un simple conteneur de donnees (le plateau
-// de Cell). Il sait seulement stocker et donner acces aux cellules --
-// les regles du Jeu de la Vie n'habitent plus ici, mais dans le service.
 class Grid {
 public:
     Grid(int width, int height);
@@ -23,5 +20,5 @@ private:
 
     int width_;
     int height_;
-    std::vector<std::vector<Cell>> cells_; // cells_[x][y]
+    std::vector<std::vector<Cell>> cells_; 
 };

@@ -19,7 +19,7 @@ bool Grid::inBounds(int x, int y) const {
 
 bool Grid::isAlive(int x, int y) const {
     if (!inBounds(x, y)) {
-        return false; // en dehors du plateau = toujours "morte"
+        return false; 
     }
     return cells_[x][y].isAlive();
 }

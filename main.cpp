@@ -5,8 +5,8 @@
 
 namespace {
 const int ConsoleGridWidth = 80;
-const int ConsoleGridHeight = 40; // plus petit : tient dans un terminal
-}  // namespace
+const int ConsoleGridHeight = 40; 
+}  
 
 int main(int argc, char *argv[]) {
     bool consoleMode = false;

@@ -34,9 +34,7 @@ void GameOfLifeService::toggleCell(int x, int y) {
 }
 
 void GameOfLifeService::loadFromFile(const std::string &path) {
-    // Peut lancer GridFileLoadError -- volontairement non capturee ici :
-    // c'est a l'IHM (console ou graphique) de decider comment informer
-    // l'utilisateur en cas d'erreur.
+
     std::vector<std::vector<bool>> pattern = GridFileLoader::load(path);
 
     clear();
@@ -45,7 +43,7 @@ void GameOfLifeService::loadFromFile(const std::string &path) {
     for (int y = 0; y < patternHeight; ++y) {
         int patternWidth = static_cast<int>(pattern[y].size());
         for (int x = 0; x < patternWidth; ++x) {
-            grid_.setAlive(x, y, pattern[y][x]); // hors limites = ignore
+            grid_.setAlive(x, y, pattern[y][x]); 
         }
     }
 }
@@ -55,7 +53,7 @@ int GameOfLifeService::countAliveNeighbors(int x, int y) const {
     for (int dx = -1; dx <= 1; ++dx) {
         for (int dy = -1; dy <= 1; ++dy) {
             if (dx == 0 && dy == 0) {
-                continue; // on ne compte pas la cellule elle-meme
+                continue; 
             }
             if (grid_.isAlive(x + dx, y + dy)) {
                 ++count;
@@ -73,10 +71,6 @@ void GameOfLifeService::step() {
             int neighbors = countAliveNeighbors(x, y);
             bool alive = grid_.isAlive(x, y);
 
-            // Regles de Conway :
-            // - une cellule vivante avec 2 ou 3 voisines vivantes survit
-            // - une cellule morte avec exactement 3 voisines vivantes nait
-            // - toutes les autres meurent ou restent mortes
             bool willBeAlive = alive ? (neighbors == 2 || neighbors == 3)
                                       : (neighbors == 3);
             next.setAlive(x, y, willBeAlive);

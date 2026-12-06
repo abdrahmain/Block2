@@ -29,7 +29,7 @@ std::vector<std::vector<bool>> GridFileLoader::load(const std::string &path) {
     while (std::getline(file, line)) {
         ++lineNumber;
 
-        // Ignore les retours chariot Windows ("\r\n") et les lignes vides.
+
         while (!line.empty() && (line.back() == '\r' || line.back() == '\n')) {
             line.pop_back();
         }

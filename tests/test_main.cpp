@@ -1,9 +1,3 @@
-// Tests unitaires du projet Game of Life.
-// Ne teste QUE composant/ et service/ -- aucune dependance a SFML,
-// donc ce test compile et s'execute meme sans SFML installe.
-//
-// Compilation : make tests   (voir Makefile)
-// Execution   : ./tests  (ou tests.exe sous Windows)
 
 #include <cstdio>
 #include <fstream>
@@ -20,7 +14,7 @@ namespace {
 void testCell() {
     std::cout << "Cell...\n";
 
-    Cell cell; // par defaut : morte
+    Cell cell; 
     CHECK(!cell.isAlive());
 
     cell.setAlive(true);
@@ -43,7 +37,7 @@ void testGrid() {
     CHECK(grid.getWidth() == 5);
     CHECK(grid.getHeight() == 5);
 
-    // Toutes les cellules sont mortes a la construction.
+
     CHECK(!grid.isAlive(2, 2));
 
     grid.setAlive(2, 2, true);
@@ -52,14 +46,14 @@ void testGrid() {
     grid.toggle(2, 2);
     CHECK(!grid.isAlive(2, 2));
 
-    // Coordonnees hors limites : ne doit jamais planter, et doit
-    // toujours etre considere comme "mort".
+
+
     CHECK(!grid.isAlive(-1, 0));
     CHECK(!grid.isAlive(0, -1));
     CHECK(!grid.isAlive(5, 0));
     CHECK(!grid.isAlive(0, 5));
-    grid.setAlive(-1, -1, true);  // ne doit pas planter (no-op silencieux)
-    grid.toggle(100, 100);        // idem
+    grid.setAlive(-1, -1, true);  
+    grid.toggle(100, 100);       
 }
 
 void testServiceRandomizeAndClear() {
@@ -78,7 +72,7 @@ void testServiceRandomizeAndClear() {
     }
     CHECK(allDead);
 
-    service.randomize(1.0); // 100% de chances -> tout doit etre vivant
+    service.randomize(1.0); 
     bool allAlive = true;
     for (int x = 0; x < service.getGrid().getWidth(); ++x) {
         for (int y = 0; y < service.getGrid().getHeight(); ++y) {
@@ -107,11 +101,6 @@ void testServiceConwayRules_Blinker() {
     std::cout << "GameOfLifeService: regles de Conway (oscillateur "
                  "'blinker')...\n";
 
-    // Un blinker est une ligne verticale de 3 cellules qui devient une
-    // ligne horizontale apres une generation, et inversement.
-    //   .#.      ...
-    //   .#.  ->  ###
-    //   .#.      ...
     GameOfLifeService service(5, 5);
     service.clear();
     service.toggleCell(2, 1);
@@ -126,7 +115,7 @@ void testServiceConwayRules_Blinker() {
     CHECK(service.getGrid().isAlive(3, 2));
     CHECK(!service.getGrid().isAlive(2, 3));
 
-    service.step(); // doit revenir a la forme verticale de depart
+    service.step(); 
     CHECK(service.getGrid().isAlive(2, 1));
     CHECK(service.getGrid().isAlive(2, 2));
     CHECK(service.getGrid().isAlive(2, 3));
@@ -141,13 +130,12 @@ void testServiceConwayRules_Death() {
     GameOfLifeService service(5, 5);
     service.clear();
 
-    // Cellule vivante isolee (0 voisin) -> doit mourir (sous-population).
+
     service.toggleCell(2, 2);
     service.step();
     CHECK(!service.getGrid().isAlive(2, 2));
 
-    // Cellule vivante entouree de 4 voisines vivantes -> doit mourir
-    // (sur-population).
+
     service.clear();
     service.toggleCell(2, 2);
     service.toggleCell(1, 1);
@@ -205,7 +193,7 @@ void testGridFileLoader_MalformedFile() {
     {
         std::ofstream out(path);
         out << "...\n"
-            << ".#\n";  // largeur incoherente avec la ligne precedente
+            << ".#\n"; 
     }
 
     bool threw = false;
@@ -253,11 +241,11 @@ void testServiceLoadFromFile() {
     CHECK(service.getGrid().isAlive(0, 0));
     CHECK(service.getGrid().isAlive(1, 0));
     CHECK(service.getGrid().isAlive(2, 0));
-    CHECK(!service.getGrid().isAlive(0, 1)); // reste du plateau efface
+    CHECK(!service.getGrid().isAlive(0, 1)); 
 
     std::remove(path.c_str());
 }
-}  // namespace
+}  
 
 int main() {
    std::cout << "=== Tests unitaires : Jeu de la Vie ===\n\n";

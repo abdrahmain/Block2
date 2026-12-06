@@ -62,7 +62,7 @@ void Game::processEvents() {
 void Game::handleMouseClick(int pixelX, int pixelY) {
     int x = pixelX / CellSize;
     int y = pixelY / CellSize;
-    service_.toggleCell(x, y); // le service ignore les coordonnees hors plateau
+    service_.toggleCell(x, y); 
 }
 
 void Game::render() {
