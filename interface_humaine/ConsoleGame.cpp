@@ -31,7 +31,7 @@ void ConsoleGame::run() {
     while (true) {
         printMenu();
         if (!std::getline(std::cin, command)) {
-            break; // EOF (Ctrl+D / Ctrl+Z) -> on quitte proprement
+            break; 
         }
 
         if (command == "q") {
@@ -47,13 +47,11 @@ void ConsoleGame::run() {
             try {
                 service_.loadFromFile(path);
                 std::cout << "Fichier charge avec succes.\n";
-            } catch (const std::exception &error) {
-                // Gestion d'erreur : on affiche un message clair et on
-                // continue au lieu de planter.
+
                 std::cout << "Erreur : " << error.what() << '\n';
             }
         } else {
-            // Entree vide (ou texte non reconnu) = generation suivante.
+
             service_.step();
         }
 
